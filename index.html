@@ -18,7 +18,7 @@
 }
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Noto Sans Thai","Noto Sans KR",system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
-.hero{background:radial-gradient(120% 90% at 85% 0%,#2f4c78 0%,var(--navy) 55%);color:#fff;padding:56px 20px 96px;position:relative;overflow:hidden}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#2f4c78 0%,var(--navy) 55%);color:#fff;padding:76px 20px 96px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto -60px -120px auto;width:280px;height:280px;border-radius:50%;background:rgb(255 255 255/.04)}
 .wrap{max-width:520px;margin:0 auto;position:relative;z-index:1}
 .id{display:flex;align-items:center;gap:18px}
@@ -54,19 +54,49 @@ main{max-width:552px;margin:-64px auto 0;padding:0 16px 40px;position:relative;z
 .about{margin-top:14px}
 .intro{font-size:15.5px;line-height:1.65;padding:0 4px;color:#2c3646}
 .facts{display:grid;gap:12px;margin-top:18px;padding:16px;border-radius:14px;background:var(--bg)}
-.facts div{display:grid;grid-template-columns:96px 1fr;gap:10px;font-size:14px;line-height:1.45}
+.facts div{display:grid;grid-template-columns:108px 1fr;gap:10px;font-size:14px;line-height:1.45}
 .facts b{color:var(--navy);font-weight:600}
 .facts span{color:var(--mute)}
 .label.sub{margin-top:20px}
 .tags{display:flex;flex-wrap:wrap;gap:7px;padding:0 2px}
 .tags span{padding:6px 11px;border-radius:999px;background:var(--sky);color:var(--navy);font-size:13px;font-weight:500}
 footer{text-align:center;font-size:12px;color:#8a95a5;margin-top:22px}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+.lang{position:absolute;top:-44px;right:0;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.14)}
+.lang button{border:0;background:none;color:#b9c8dc;font:600 12px/1 Inter,sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.thnote{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff8e8;border:1px solid #f1e2bd;font-size:13.5px;line-height:1.6;color:#5b4a22}
+html[lang="th"] .thnote{display:block}
+.splash{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 90% at 85% 0%,#2f4c78 0%,var(--navy) 60%);color:#fff;display:grid;place-items:center;padding:24px;transition:opacity .45s,visibility .45s}
+.splash.hide{opacity:0;visibility:hidden}
+.sp{width:100%;max-width:360px;text-align:center}
+.hi{display:grid;gap:4px;font:700 clamp(30px,9vw,40px)/1.25 Inter,"Noto Sans Thai","Noto Sans KR",sans-serif;letter-spacing:-.3px}
+.hi span{opacity:0;transform:translateY(10px);animation:up .6s forwards}
+.hi span:nth-child(2){animation-delay:.35s}.hi span:nth-child(3){animation-delay:.7s}
+.pick{margin-top:26px;color:#b9c8dc;font-size:14px;line-height:1.7;opacity:0;animation:up .6s 1.05s forwards}
+.choices{display:grid;gap:10px;margin-top:22px;opacity:0;animation:up .6s 1.3s forwards}
+.choices button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 20px;border-radius:16px;border:1px solid rgb(255 255 255/.18);background:rgb(255 255 255/.08);color:#fff;font:600 17px/1 Inter,"Noto Sans Thai","Noto Sans KR",sans-serif;cursor:pointer;transition:background .15s,transform .15s}
+.choices button:hover{background:rgb(255 255 255/.16);transform:translateY(-2px)}
+.choices button:focus-visible{outline:3px solid #8fb6e3;outline-offset:2px}
+.choices small{font-weight:500;font-size:13px;color:#b9c8dc}
+@keyframes up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.btn,.splash,.choices button{transition:none}.hi span,.pick,.choices{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-label="Choose language">
+  <div class="sp">
+    <p class="hi"><span>สวัสดีค่ะ</span><span class="kr">안녕하세요</span><span>Hello</span></p>
+    <p class="pick">กรุณาเลือกภาษา<br><span class="kr">언어를 선택해 주세요</span><br>Please choose a language</p>
+    <div class="choices">
+      <button data-set="th">ภาษาไทย <small>TH</small></button>
+      <button data-set="ko" class="kr">한국어 <small>KO</small></button>
+      <button data-set="en">English <small>EN</small></button>
+    </div>
+  </div>
+</div>
 <header class="hero">
   <div class="wrap">
+    <div class="lang" aria-label="Language"><button data-set="th">TH</button><button data-set="ko">KO</button><button data-set="en">EN</button></div>
     <div class="id">
       <div class="avatar" aria-hidden="true">PT</div>
       <div>
@@ -74,71 +104,99 @@ footer{text-align:center;font-size:12px;color:#8a95a5;margin-top:22px}
         <p class="names"><span>Min</span><span class="kr">김민영</span><span>ผกามาศ แตงแย้ม</span></p>
       </div>
     </div>
-    <p class="role">Korean-Thai B2B interpreter &amp; translator · freelance and project-based</p>
-    <span class="bubble">A bit of a generalist, or as we say in Thai, เป็ด (duck): a little bit of everything!</span>
+    <p class="role" data-k="role">Korean-Thai B2B interpreter &amp; translator · freelance and project-based</p>
+    <span class="bubble" data-k="bubble">A bit of a generalist, or as we say in Thai, เป็ด (duck): a little bit of everything!</span>
     <div class="chips">
-      <span class="chip">TOPIK II Level 5</span>
-      <span class="chip">6 KOTRA programs</span>
-      <span class="chip">Chachoengsao, Thailand</span>
+      <span class="chip" data-k="c1">TOPIK II Level 5</span>
+      <span class="chip" data-k="c2">6 KOTRA programs</span>
+      <span class="chip" data-k="c3">Chachoengsao, Thailand</span>
     </div>
   </div>
 </header>
 
 <main>
   <section class="card">
-    <p class="label">Documents</p>
-    <div class="links">
+    <p class="label" data-k="lDocs">Documents</p>
+    <div class="links" id="docs">
       <a class="btn main" id="doc-en" href="https://drive.google.com/drive/folders/1GX170MuZV8he_2nFEG7Qx58FnbGWGKDj" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
-        <span class="txt"><b>Full Résumé &amp; Portfolio</b><small>English · PDF</small></span>
+        <span class="txt"><b data-k="dEn">Full Résumé &amp; Portfolio</b><small data-k="dEnS">English · PDF</small></span>
         <span class="go">→</span>
       </a>
       <a class="btn" id="doc-kr" href="https://drive.google.com/drive/folders/1GX170MuZV8he_2nFEG7Qx58FnbGWGKDj" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
-        <span class="txt"><b class="kr">국문 이력서</b><small>Korean résumé · PDF</small></span>
+        <span class="txt"><b data-k="dKo">국문 이력서</b><small data-k="dKoS">Korean résumé · PDF</small></span>
         <span class="go">→</span>
       </a>
     </div>
+    <p class="thnote">ขออภัยที่ยังไม่มีเรซูเม่ฉบับภาษาไทยนะคะ งานส่วนใหญ่มาจากหน่วยงานและบริษัทเกาหลี ส่วนลูกค้าคนไทยมักขอฉบับภาษาอังกฤษ เพราะต้องส่งต่อให้ทั้งทีมไทยและทีมเกาหลีดูร่วมกัน จึงเตรียมไว้เป็นภาษาอังกฤษและภาษาเกาหลีค่ะ หากมีข้อสงสัย ทักมาคุยเป็นภาษาไทยได้เลยนะคะ</p>
 
     <div class="sep"></div>
-    <p class="label">Contact</p>
+    <p class="label" data-k="lContact">Contact</p>
     <div class="links">
       <a class="btn" href="mailto:minyoung.k009@gmail.com?subject=Interpreting%20%2F%20work%20inquiry">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-        <span class="txt"><b>Work &amp; interpreting inquiries</b><small>minyoung.k009@gmail.com</small></span>
+        <span class="txt"><b data-k="mWork">Work &amp; interpreting inquiries</b><small>minyoung.k009@gmail.com</small></span>
         <span class="go">→</span>
       </a>
       <a class="btn" href="mailto:jandi.krth@gmail.com?subject=JANDISEOWON%20inquiry">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-        <span class="txt"><b>JANDISEOWON <span class="kr">잔디서원</span></b><small>Community &amp; collaboration · jandi.krth@gmail.com</small></span>
+        <span class="txt"><b>JANDISEOWON <span class="kr">잔디서원</span></b><small data-k="mJandi">Community &amp; collaboration · jandi.krth@gmail.com</small></span>
         <span class="go">→</span>
       </a>
       <a class="btn" href="https://www.facebook.com/jandiseowon.th" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></span>
-        <span class="txt"><b>Korean-learning Facebook page</b><small>@jandiseowon.th</small></span>
+        <span class="txt"><b data-k="fb">Korean-learning Facebook page</b><small>@jandiseowon.th</small></span>
         <span class="go">→</span>
       </a>
     </div>
 
     <div class="sep"></div>
-    <p class="note">Open to freelance and part-time work. Score reports and other documents can be verified on request.</p>
+    <p class="note" data-k="note">Open to freelance and part-time work. Score reports and other documents can be verified on request.</p>
   </section>
 
   <section class="card about">
-    <p class="label">About me</p>
-    <p class="intro">Hi, I'm Min. I'm a generalist by accident: Korean-Thai interpreting and translation pay the bills most often, but I also help local shops in my quiet hometown and tinker with operations, design, communities and early product ideas. Still learning, always curious.</p>
+    <p class="label" data-k="lAbout">About me</p>
+    <p class="intro" data-k="intro">Hi, I'm Min. I'm a generalist by accident: Korean-Thai interpreting and translation pay the bills most often, but I also help local shops in my quiet hometown and tinker with operations, design, communities and early product ideas. Still learning, always curious.</p>
     <div class="facts">
-      <div><b>B2B focus</b><span>Interpreter and event staff at trade shows, B2B matchmaking and export programs, plus factory and site visits with Korean companies in Thailand</span></div>
-      <div><b>Since 2023</b><span>Freelance interpreting with KOTRA, GBC Bangkok and Korean SMEs</span></div>
-      <div><b>Community</b><span>Founder of JANDISEOWON, a page bringing together Thai Korean learners, Korean majors, Korean-Thai interpreters and Thais living in Korea, built on long-form writing</span></div>
-      <div><b>Work style</b><span>I adapt to changes easily; I just ask for early notice once a date is set</span></div>
+      <div><b data-k="f1">B2B focus</b><span data-k="f1t">Interpreter and event staff at trade shows, B2B matchmaking and export programs, plus factory and site visits with Korean companies in Thailand</span></div>
+      <div><b data-k="f2">Since 2023</b><span data-k="f2t">Freelance interpreting with KOTRA, GBC Bangkok and Korean SMEs</span></div>
+      <div><b data-k="f3">Community</b><span data-k="f3t">Founder of JANDISEOWON, a page bringing together Thai Korean learners, Korean majors, Korean-Thai interpreters and Thais living in Korea, built on long-form writing</span></div>
+      <div><b data-k="f4">Work style</b><span data-k="f4t">I adapt to changes easily; I just ask for early notice once a date is set</span></div>
     </div>
-    <p class="label sub">B2B sectors I've interpreted</p>
-    <div class="tags">
+    <p class="label sub" data-k="lSec">B2B sectors I've interpreted</p>
+    <div class="tags" id="tags">
       <span>Beauty &amp; cosmetics</span><span>Aesthetic medicine</span><span>Medical devices &amp; biohealth</span><span>Digital healthcare</span><span>Food &amp; Thai FDA regulation</span><span>Smart farming</span><span>Smart city &amp; ICT</span><span>EdTech</span><span>Rail transport &amp; tires</span><span>Auto parts</span><span>Pet products</span><span>Machinery &amp; electronics</span><span>Precision metal manufacturing</span><span>Consumer goods</span><span>Logistics</span><span>Real estate &amp; construction</span><span>Golf tourism &amp; services</span>
     </div>
   </section>
-  <footer>Updated Dec 2026</footer>
+  <footer data-k="foot">Updated Dec 2026</footer>
 </main>
+<script>
+(function(){
+var T={
+en:{role:"Korean-Thai B2B interpreter & translator · freelance and project-based",bubble:"A bit of a generalist, or as we say in Thai, เป็ด (duck): a little bit of everything!",c1:"TOPIK II Level 5",c2:"6 KOTRA programs",c3:"Chachoengsao, Thailand",lDocs:"Documents",dEn:"Full Résumé & Portfolio",dEnS:"English · PDF",dKo:"국문 이력서",dKoS:"Korean résumé · PDF",lContact:"Contact",mWork:"Work & interpreting inquiries",mJandi:"Community & collaboration · jandi.krth@gmail.com",fb:"Korean-learning Facebook page",note:"Open to freelance and part-time work. Score reports and other documents can be verified on request.",lAbout:"About me",intro:"Hi, I'm Min. I'm a generalist by accident: Korean-Thai interpreting and translation pay the bills most often, but I also help local shops in my quiet hometown and tinker with operations, design, communities and early product ideas. Still learning, always curious.",f1:"B2B focus",f1t:"Interpreter and event staff at trade shows, B2B matchmaking and export programs, plus factory and site visits with Korean companies in Thailand",f2:"Since 2023",f2t:"Freelance interpreting with KOTRA, GBC Bangkok and Korean SMEs",f3:"Community",f3t:"Founder of JANDISEOWON, a page bringing together Thai Korean learners, Korean majors, Korean-Thai interpreters and Thais living in Korea, built on long-form writing",f4:"Work style",f4t:"I adapt to changes easily; I just ask for early notice once a date is set",lSec:"B2B sectors I've interpreted",foot:"Updated Dec 2026",
+tags:["Beauty & cosmetics","Aesthetic medicine","Medical devices & biohealth","Digital healthcare","Food & Thai FDA regulation","Smart farming","Smart city & ICT","EdTech","Rail transport & tires","Auto parts","Pet products","Machinery & electronics","Precision metal manufacturing","Consumer goods","Logistics","Real estate & construction","Golf tourism & services"]},
+th:{role:"ล่ามและนักแปลเกาหลี-ไทย สายงาน B2B · ฟรีแลนซ์และรับเป็นโปรเจกต์",bubble:"สายเป็ดค่ะ ทำได้หลายอย่าง อย่างละนิดอย่างละหน่อย",c1:"TOPIK II ระดับ 5",c2:"โครงการ KOTRA 6 งาน",c3:"ฉะเชิงเทรา",lDocs:"เอกสาร",dEn:"เรซูเม่และพอร์ตโฟลิโอฉบับเต็ม",dEnS:"ภาษาอังกฤษ · PDF",dKo:"เรซูเม่ภาษาเกาหลี",dKoS:"국문 이력서 · PDF",lContact:"ช่องทางติดต่อ",mWork:"ติดต่องานและงานล่าม",mJandi:"คอมมูนิตี้และความร่วมมือ · jandi.krth@gmail.com",fb:"เพจเรียนภาษาเกาหลี",note:"รับงานฟรีแลนซ์และพาร์ตไทม์ค่ะ ใบผลสอบและเอกสารอื่นๆ ขอดูได้เมื่อต้องการ",lAbout:"เกี่ยวกับฉัน",intro:"สวัสดีค่ะ มินนะคะ เป็นสายเป็ดโดยไม่ได้ตั้งใจ งานที่ทำบ่อยที่สุดคือล่ามและแปลเกาหลี-ไทย นอกจากนั้นก็ช่วยร้านค้าในบ้านเกิด และได้ลองทำงานทั้งด้านการจัดการ การออกแบบ คอมมูนิตี้ และไอเดียผลิตภัณฑ์ใหม่ๆ ยังเรียนรู้ไปเรื่อยๆ ค่ะ",f1:"เน้น B2B",f1t:"ล่ามและสตาฟในงานแสดงสินค้า งานจับคู่ธุรกิจ B2B และโครงการส่งออก รวมถึงงานเยี่ยมชมโรงงานและหน้างานกับบริษัทเกาหลีในไทย",f2:"ตั้งแต่ 2023",f2t:"ล่ามฟรีแลนซ์ให้ KOTRA, GBC Bangkok และ SME เกาหลี",f3:"คอมมูนิตี้",f3t:"ผู้ก่อตั้ง JANDISEOWON เพจที่รวมคนไทยที่เรียนภาษาเกาหลี นักศึกษาเอกเกาหลี ล่ามเกาหลี-ไทย และคนไทยในเกาหลี เน้นบทความยาว",f4:"สไตล์การทำงาน",f4t:"ปรับตัวกับการเปลี่ยนแปลงได้ง่าย ขอแค่แจ้งล่วงหน้าหากวันที่ตกลงกันไว้แล้วมีการเปลี่ยน",lSec:"ธุรกิจ B2B ที่เคยเป็นล่าม",foot:"อัปเดต ธ.ค. 2026",
+tags:["ความงามและเครื่องสำอาง","เวชศาสตร์ความงาม","เครื่องมือแพทย์และไบโอเฮลท์","ดิจิทัลเฮลท์แคร์","อาหารและกฎระเบียบ อย.","สมาร์ทฟาร์ม","สมาร์ทซิตี้และ ICT","EdTech","ระบบรางและยางล้อ","ชิ้นส่วนยานยนต์","สินค้าสัตว์เลี้ยง","เครื่องจักรและอิเล็กทรอนิกส์","งานผลิตโลหะความแม่นยำสูง","สินค้าอุปโภคบริโภค","โลจิสติกส์","อสังหาริมทรัพย์และก่อสร้าง","กอล์ฟ ท่องเที่ยวและบริการ"]},
+ko:{role:"한-태 B2B 통역·번역 · 프리랜서·프로젝트 단위",bubble:"태국어로 '뻿(เป็ด, 오리)', 이것저것 조금씩 다 하는 타입입니다.",c1:"TOPIK II 5급",c2:"KOTRA 사업 6건",c3:"태국 차층사오",lDocs:"서류",dEn:"영문 이력서·포트폴리오(전체)",dEnS:"영어 · PDF",dKo:"국문 이력서",dKoS:"한국어 · PDF",lContact:"연락처",mWork:"업무·통역 문의",mJandi:"커뮤니티·협업 문의 · jandi.krth@gmail.com",fb:"한국어 학습 페이스북 페이지",note:"프리랜서·파트타임 업무 가능. TOPIK 성적표 등 증빙은 요청 시 확인해 드립니다.",lAbout:"소개",intro:"김민영(Min)입니다. 의도치 않게 이것저것 하게 된 제너럴리스트로, 가장 자주 하는 일은 한-태 통·번역입니다. 그 밖에 고향 동네 가게 일을 돕고, 운영·디자인·커뮤니티·초기 제품 아이디어도 직접 다뤄 왔습니다. 지금도 계속 배우는 중입니다.",f1:"B2B 중심",f1t:"전시회, B2B 상담회, 수출 지원 사업에서 통역·행사 스태프로 참여. 태국 내 한국 기업의 공장·현장 방문 통역",f2:"2023년부터",f2t:"KOTRA, GBC 방콕, 한국 중소기업과 프리랜서 통역",f3:"커뮤니티",f3t:"잔디서원 운영. 한국어를 배우는 태국인, 한국어 전공자, 한-태 통역사, 재한 태국인이 모이는 장문 글 중심 페이지",f4:"업무 스타일",f4t:"변경 사항에 유연하게 대응. 확정된 일정이 바뀔 때만 미리 알려 주시면 됩니다.",lSec:"통역 경험 분야(B2B)",foot:"2026년 12월 업데이트",
+tags:["뷰티·화장품","에스테틱·미용의료","의료기기·바이오헬스","디지털 헬스케어","식품·태국 FDA 규제","스마트팜","스마트시티·ICT","에듀테크","철도·타이어","자동차 부품","반려동물 용품","기계·전자","정밀 금속 가공","소비재","물류","부동산·건설","골프 관광·서비스"]}};
+var docs=document.getElementById('docs'),en=document.getElementById('doc-en'),ko=document.getElementById('doc-kr');
+function set(l){
+  if(!T[l])l='en';var d=T[l];
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-k]').forEach(function(e){var v=d[e.dataset.k];if(v!=null)e.textContent=v;});
+  document.getElementById('tags').innerHTML=d.tags.map(function(t){return'<span>'+t.replace(/&/g,'&amp;')+'</span>'}).join('');
+  var kFirst=(l==='ko');
+  en.classList.toggle('main',!kFirst);ko.classList.toggle('main',kFirst);
+  if(kFirst)docs.insertBefore(ko,en);else docs.insertBefore(en,ko);
+  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+  try{history.replaceState(null,'','?lang='+l)}catch(e){}
+}
+var sp=document.getElementById('splash');
+document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set);sp.classList.add('hide');})});
+var q=new URLSearchParams(location.search).get('lang');
+if(T[q]){set(q);sp.classList.add('hide');}else{set('en');}
+})();
+</script>
 </body>
 </html>
