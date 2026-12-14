@@ -41,6 +41,10 @@ main{max-width:552px;margin:-64px auto 0;padding:0 16px 40px;position:relative;z
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button.btn{width:100%;font:inherit;text-align:left;cursor:pointer}
 .flag{height:.95em;width:auto;vertical-align:-.1em;border-radius:2px;box-shadow:0 0 0 1px rgb(255 255 255/.25)}
+.links .btn .ic.pdf{background:#e5483f;color:#fff}
+.btn .ic.mail{background:#3b6ea5;color:#fff}
+.btn .ic.jandi{background:#2e9e5b;color:#fff}
+.btn .ic.fb{background:#1877f2;color:#fff}
 .hint{display:block;font-size:12px;opacity:.85}
 .sheet{position:fixed;inset:0;z-index:55;background:rgb(15 23 36/.55);display:grid;place-items:end center;padding:16px}
 .sheet[hidden]{display:none}
@@ -143,12 +147,12 @@ html[lang="th"] .thnote{display:block}
     <p class="label" data-k="lDocs">Documents</p>
     <div class="links" id="docs">
       <a class="btn main" id="doc-en" href="https://drive.google.com/drive/folders/1GX170MuZV8he_2nFEG7Qx58FnbGWGKDj" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+        <span class="ic pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
         <span class="txt"><b data-k="dEn">Full Résumé &amp; Portfolio</b><small data-k="dEnS">English · PDF</small></span>
         <span class="go">→</span>
       </a>
       <a class="btn" id="doc-kr" href="https://drive.google.com/drive/folders/1GX170MuZV8he_2nFEG7Qx58FnbGWGKDj" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+        <span class="ic pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
         <span class="txt"><b data-k="dKo">국문 이력서</b><small data-k="dKoS">Korean résumé · PDF</small></span>
         <span class="go">→</span>
       </a>
@@ -159,7 +163,7 @@ html[lang="th"] .thnote{display:block}
     <p class="label" data-k="lContact">Contact</p>
     <div class="links">
       <a class="btn" href="mailto:minyoung.k009@gmail.com?subject=Interpreting%20%2F%20work%20inquiry">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span class="ic mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
         <span class="txt"><b data-k="mWork">Work &amp; interpreting inquiries</b><small>minyoung.k009@gmail.com</small></span>
         <span class="go">→</span>
       </a>
@@ -174,12 +178,12 @@ html[lang="th"] .thnote{display:block}
         <span class="go">→</span>
       </button>
       <a class="btn" href="mailto:jandi.krth@gmail.com?subject=JANDISEOWON%20inquiry">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span class="ic jandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
         <span class="txt"><b>JANDISEOWON <span class="kr">잔디서원</span></b><small data-k="mJandi">Community &amp; collaboration · jandi.krth@gmail.com</small></span>
         <span class="go">→</span>
       </a>
       <a class="btn" href="https://www.facebook.com/jandiseowon.th" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></span>
+        <span class="ic fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></span>
         <span class="txt"><b data-k="fb">Korean-learning Facebook page</b><small>@jandiseowon.th</small></span>
         <span class="go">→</span>
       </a>
