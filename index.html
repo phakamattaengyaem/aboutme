@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Min · Phakamat Taengyaem</title>
+<meta name="description" content="Korean-Thai interpreter and translator. Full English résumé & portfolio and Korean résumé.">
+<meta property="og:title" content="Phakamat (Min) Taengyaem · Korean-Thai Interpreter">
+<meta property="og:description" content="Full English résumé & portfolio, Korean résumé, and contact.">
+<meta name="theme-color" content="#1b2a41">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1b2a41;--navy2:#24395a;--blue:#3b6ea5;--sky:#e8eff7;
+  --ink:#1b2433;--mute:#5f6b7c;--line:#e2e7ee;--bg:#f3f5f8;--card:#fff;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Noto Sans Thai","Noto Sans KR",system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#2f4c78 0%,var(--navy) 55%);color:#fff;padding:56px 20px 96px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -60px -120px auto;width:280px;height:280px;border-radius:50%;background:rgb(255 255 255/.04)}
+.wrap{max-width:520px;margin:0 auto;position:relative;z-index:1}
+.id{display:flex;align-items:center;gap:18px}
+.avatar{flex:none;width:84px;height:84px;border-radius:50%;background:linear-gradient(145deg,#4f86c2,#3b6ea5);display:grid;place-items:center;font:700 30px/1 Inter,sans-serif;letter-spacing:.5px;box-shadow:0 0 0 4px rgb(255 255 255/.12)}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+h1{font:700 clamp(26px,7vw,34px)/1.1 Inter,sans-serif;letter-spacing:-.4px}
+.names{margin-top:6px;color:#b9c8dc;font-size:14px}
+.names span+span::before{content:"·";margin:0 7px;color:#6f86a6}
+.role{margin-top:22px;font-size:17px;color:#e4ebf5}
+.bubble{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:14px 14px 14px 4px;background:#fff;color:var(--ink);font-size:13.5px;line-height:1.4;box-shadow:0 6px 18px rgb(0 0 0/.18)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{padding:6px 12px;border-radius:999px;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.14);font-size:13px;color:#dce6f3}
+main{max-width:552px;margin:-64px auto 0;padding:0 16px 40px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 14px 40px rgb(27 42 65/.10)}
+.label{font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue);margin:4px 4px 12px}
+.links{display:grid;gap:10px}
+.btn{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:68px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:#c9d6e6;box-shadow:0 8px 20px rgb(27 42 65/.08)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.main{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.main .ic{background:rgb(255 255 255/.12);color:#fff}
+.btn.main small{color:#b9c8dc}
+.ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center}
+.ic svg{width:21px;height:21px}
+.txt{flex:1}
+.txt b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.txt small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.go{flex:none;opacity:.45;font-size:18px}
+.kr{font-family:"Noto Sans KR",Inter,sans-serif}
+.sep{height:1px;background:var(--line);margin:18px 4px}
+.note{font-size:13px;color:var(--mute);padding:0 4px;line-height:1.55}
+.about{margin-top:14px}
+.intro{font-size:15.5px;line-height:1.65;padding:0 4px;color:#2c3646}
+.facts{display:grid;gap:12px;margin-top:18px;padding:16px;border-radius:14px;background:var(--bg)}
+.facts div{display:grid;grid-template-columns:96px 1fr;gap:10px;font-size:14px;line-height:1.45}
+.facts b{color:var(--navy);font-weight:600}
+.facts span{color:var(--mute)}
+.label.sub{margin-top:20px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;padding:0 2px}
+.tags span{padding:6px 11px;border-radius:999px;background:var(--sky);color:var(--navy);font-size:13px;font-weight:500}
+footer{text-align:center;font-size:12px;color:#8a95a5;margin-top:22px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="id">
+      <div class="avatar" aria-hidden="true">PT</div>
+      <div>
+        <h1>Phakamat Taengyaem</h1>
+        <p class="names"><span>Min</span><span class="kr">김민영</span><span>ผกามาศ แตงแย้ม</span></p>
+      </div>
+    </div>
+    <p class="role">Korean-Thai B2B interpreter &amp; translator · freelance and project-based</p>
+    <span class="bubble">A bit of a generalist, or as we say in Thai, เป็ด (duck): a little bit of everything!</span>
+    <div class="chips">
+      <span class="chip">TOPIK II Level 5</span>
+      <span class="chip">6 KOTRA programs</span>
+      <span class="chip">Chachoengsao, Thailand</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <p class="label">Documents</p>
+    <div class="links">
+      <a class="btn main" id="doc-en" href="https://drive.google.com/drive/folders/1GX170MuZV8he_2nFEG7Qx58FnbGWGKDj" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+        <span class="txt"><b>Full Résumé &amp; Portfolio</b><small>English · PDF</small></span>
+        <span class="go">→</span>
+      </a>
+      <a class="btn" id="doc-kr" href="https://drive.google.com/drive/folders/1GX170MuZV8he_2nFEG7Qx58FnbGWGKDj" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+        <span class="txt"><b class="kr">국문 이력서</b><small>Korean résumé · PDF</small></span>
+        <span class="go">→</span>
+      </a>
+    </div>
+
+    <div class="sep"></div>
+    <p class="label">Contact</p>
+    <div class="links">
+      <a class="btn" href="mailto:minyoung.k009@gmail.com?subject=Interpreting%20%2F%20work%20inquiry">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span class="txt"><b>Work &amp; interpreting inquiries</b><small>minyoung.k009@gmail.com</small></span>
+        <span class="go">→</span>
+      </a>
+      <a class="btn" href="mailto:jandi.krth@gmail.com?subject=JANDISEOWON%20inquiry">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span class="txt"><b>JANDISEOWON <span class="kr">잔디서원</span></b><small>Community &amp; collaboration · jandi.krth@gmail.com</small></span>
+        <span class="go">→</span>
+      </a>
+      <a class="btn" href="https://www.facebook.com/jandiseowon.th" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></span>
+        <span class="txt"><b>Korean-learning Facebook page</b><small>@jandiseowon.th</small></span>
+        <span class="go">→</span>
+      </a>
+    </div>
+
+    <div class="sep"></div>
+    <p class="note">Open to freelance and part-time work. Score reports and other documents can be verified on request.</p>
+  </section>
+
+  <section class="card about">
+    <p class="label">About me</p>
+    <p class="intro">Hi, I'm Min. I'm a generalist by accident: Korean-Thai interpreting and translation pay the bills most often, but I also help local shops in my quiet hometown and tinker with operations, design, communities and early product ideas. Still learning, always curious.</p>
+    <div class="facts">
+      <div><b>B2B focus</b><span>Export consultations, buyer matching, trade shows, factory and site visits for Korean companies in Thailand</span></div>
+      <div><b>Since 2023</b><span>Freelance interpreting with KOTRA, GBC Bangkok and Korean SMEs</span></div>
+      <div><b>Community</b><span>Founder of JANDISEOWON, a Korean-Thai language-exchange group</span></div>
+      <div><b>Work style</b><span>I adapt to changes easily; I just ask for early notice once a date is set</span></div>
+    </div>
+    <p class="label sub">B2B sectors I've interpreted</p>
+    <div class="tags">
+      <span>Beauty &amp; cosmetics</span><span>Aesthetic medicine</span><span>Medical devices &amp; biohealth</span><span>Digital healthcare</span><span>Food &amp; Thai FDA regulation</span><span>Smart farming</span><span>Smart city &amp; ICT</span><span>EdTech</span><span>Rail transport &amp; tires</span><span>Auto parts</span><span>Pet products</span><span>Machinery &amp; electronics</span><span>Precision metal manufacturing</span><span>Consumer goods</span><span>Logistics</span><span>Real estate &amp; construction</span><span>Golf tourism &amp; services</span>
+    </div>
+  </section>
+  <footer>Updated Dec 2026</footer>
+</main>
+</body>
+</html>
