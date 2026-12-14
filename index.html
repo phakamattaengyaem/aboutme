@@ -233,7 +233,6 @@ function set(l){
   var k=(l==='ko');en.classList.toggle('main',!k);ko.classList.toggle('main',k);
   if(k)docs.insertBefore(ko,en);else docs.insertBefore(en,ko);
   document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
-  try{history.replaceState(null,'','?lang='+l)}catch(x){}
 }
 var cur='en',tt;
 var A={line:{t:'LINE',qr:'img/qr-line.png',u:'https://line.me/ti/p/S2vZTgdDN2',bg:'#06c755',fg:'#fff',k:'openLine'},kakao:{t:'KakaoTalk',qr:'img/qr-kakao.png',u:'http://qr.kakao.com/talk/oDhfe80T9ufQa6_n8tHTGCEdzFk-',bg:'#fee500',fg:'#3c1e1e',k:'openKakao'}};
