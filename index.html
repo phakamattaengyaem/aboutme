@@ -23,24 +23,24 @@
 }
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Sarabun",Inter,"Noto Sans KR",system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
-.hero{background:radial-gradient(120% 90% at 85% 0%,#2f4c78 0%,var(--navy) 55%);color:#fff;padding:76px 20px 96px;position:relative;overflow:hidden}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#2f4c78 0%,var(--navy) 55%);color:#fff;padding:64px 20px 82px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto -60px -120px auto;width:280px;height:280px;border-radius:50%;background:rgb(255 255 255/.04)}
 .wrap{max-width:520px;margin:0 auto;position:relative;z-index:1}
 .id{display:flex;align-items:center;gap:18px}
-.avatar{flex:none;width:84px;height:84px;border-radius:50%;background:linear-gradient(145deg,#4f86c2,#3b6ea5);display:grid;place-items:center;font:700 30px/1 Inter,sans-serif;letter-spacing:.5px;box-shadow:0 0 0 4px rgb(255 255 255/.12)}
+.avatar{flex:none;width:68px;height:68px;border-radius:50%;background:linear-gradient(145deg,#4f86c2,#3b6ea5);display:grid;place-items:center;font:700 25px/1 Inter,sans-serif;letter-spacing:.5px;box-shadow:0 0 0 4px rgb(255 255 255/.12)}
 .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 h1{font:700 clamp(26px,7vw,34px)/1.1 Inter,sans-serif;letter-spacing:-.4px}
 .names{margin-top:6px;color:#b9c8dc;font-size:14px}
 .names span+span::before{content:"·";margin:0 7px;color:#6f86a6}
 .role{margin-top:22px;font-size:17px;color:#e4ebf5}
-.bubble{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:14px 14px 14px 4px;background:#fff;color:var(--ink);font-size:13.5px;line-height:1.4;box-shadow:0 6px 18px rgb(0 0 0/.18)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{padding:6px 12px;border-radius:999px;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.14);font-size:13px;color:#dce6f3}
+.bubble{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:14px 14px 14px 4px;background:#fff;color:var(--ink);font-size:13.5px;line-height:1.4;box-shadow:0 6px 18px rgb(0 0 0/.18)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{padding:4px 10px;border-radius:999px;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.14);font-size:12.5px;color:#dce6f3}
 main{max-width:552px;margin:-64px auto 0;padding:0 16px 40px;position:relative;z-index:2}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 14px 40px rgb(27 42 65/.10)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 14px 40px rgb(27 42 65/.10)}
 .label{font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue);margin:4px 4px 12px}
-.links{display:grid;gap:10px}
-.btn{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:68px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s}
+.links{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.btn{display:flex;align-items:center;gap:12px;padding:9px 13px;min-height:58px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s}
 .btn:hover{transform:translateY(-2px);border-color:#c9d6e6;box-shadow:0 8px 20px rgb(27 42 65/.08)}
 .btn:active{transform:translateY(0)}
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -50,11 +50,6 @@ button.btn{width:100%;font:inherit;text-align:left;cursor:pointer}
 .btn .ic.mail{background:#3b6ea5;color:#fff}
 .btn .ic.jandi{background:#2e9e5b;color:#fff}
 .btn .ic.fb{background:#1877f2;color:#fff}
-.peek{white-space:nowrap;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 18px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:600 14px/1 "Sarabun",Inter,"Noto Sans KR",sans-serif;box-shadow:0 10px 26px rgb(27 42 65/.3);cursor:pointer;animation:bob 1.6s ease-in-out infinite;transition:opacity .3s,visibility .3s}
-.peek.off{opacity:0;visibility:hidden}
-.peek .arr{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgb(255 255 255/.15);font-size:14px}
-@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}
-@media (prefers-reduced-motion:reduce){.peek{animation:none}}
 .voice{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#eef4fb,#e6eef8);border:1px solid #d7e3f1}
 .vplay{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 14px rgb(27 42 65/.25)}
 .vplay svg{width:20px;height:20px}
@@ -86,30 +81,36 @@ button.btn{width:100%;font:inherit;text-align:left;cursor:pointer}
 .btn.main{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn.main .ic{background:rgb(255 255 255/.12);color:#fff}
 .btn.main small{color:#b9c8dc}
-.ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center}
+.ic{flex:none;width:36px;height:36px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center}
 .ic svg{width:21px;height:21px}
-.txt{flex:1}
-.txt b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.txt b{display:block;font-size:15px;font-weight:600;line-height:1.3}
 .txt small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .go{flex:none;opacity:.45;font-size:18px}
 .kr{font-family:"Noto Sans KR",Inter,sans-serif}
-.sep{height:1px;background:var(--line);margin:18px 4px}
+.sep{height:1px;background:var(--line);margin:14px 4px}
 .note{font-size:13px;color:var(--mute);padding:0 4px;line-height:1.55}
-.about,#jandi{margin-top:14px}
+.tabs{position:sticky;top:8px;z-index:30;display:flex;gap:4px;padding:5px;margin-bottom:12px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 28px rgb(27 42 65/.14);scroll-margin-top:8px}
+.tabs button{flex:1 1 auto;min-width:0;min-height:44px;padding:8px 6px;border:0;border-radius:12px;background:none;color:var(--mute);font:600 14px/1.2 "Sarabun",Inter,"Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.tabs button:hover{background:var(--sky);color:var(--navy)}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+.tabs button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main>.card[hidden]{display:none}
+details{border:1px solid var(--line);border-radius:14px;background:#fff}
+summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 14px;font-size:14.5px;font-weight:600;color:var(--navy);line-height:1.35;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 3px 0 0;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+details .in{padding:0 14px 14px;font-size:14px;line-height:1.55;color:var(--mute)}
 .intro{font-size:15.5px;line-height:1.65;padding:0 4px;color:#2c3646}
 .intro p+p{margin-top:10px}
 html[lang="ko"] body{word-break:keep-all}
-html[lang="ko"] .role,html[lang="en"] .role,html[lang="th"] .role{font-size:14.5px;margin-top:18px}
+html[lang="ko"] .role,html[lang="en"] .role,html[lang="th"] .role{font-size:14.5px;margin-top:14px}
 .role{white-space:pre-line}
-.facts div{grid-template-columns:1fr!important;gap:3px}
-html[lang="ko"] .facts div{grid-template-columns:1fr;gap:3px}
-.facts .fn{display:block;font-style:italic;font-size:13px;color:var(--mute)}
-.groups{display:grid;gap:12px;padding:0 4px}
-.groups b{display:block;font-size:13.5px;color:var(--navy);margin-bottom:6px}
+.facts .fn{display:block;padding:0 6px;font-style:italic;font-size:13px;color:var(--mute)}
+.groups{display:grid;gap:8px}
 .groups .tags{padding:0}
-.facts{display:grid;gap:12px;margin-top:18px;padding:16px;border-radius:14px;background:var(--bg)}
-.facts div{display:grid;grid-template-columns:108px 1fr;gap:10px;font-size:14px;line-height:1.45}
-.facts b{color:var(--navy);font-weight:600}
+.facts{display:grid;gap:8px}
 .facts span{color:var(--mute)}
 .label.sub{margin-top:20px}
 .tags{display:flex;flex-wrap:wrap;gap:7px;padding:0 2px}
@@ -177,7 +178,13 @@ html[lang="th"] .thnote{display:block}
 </header>
 
 <main>
-  <section class="card">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="t-contact" aria-controls="contact" data-tab="contact" data-k="t_contact"></button>
+    <button type="button" role="tab" id="t-about" aria-controls="about" data-tab="about" data-k="t_about"></button>
+    <button type="button" role="tab" id="t-career" aria-controls="career" data-tab="career" data-k="t_career"></button>
+    <button type="button" role="tab" id="t-jandi" aria-controls="jandi" data-tab="jandi" data-k="t_jandi"></button>
+  </div>
+  <section class="card" id="contact" role="tabpanel" aria-labelledby="t-contact">
     <p class="label" data-k="lDocs">Documents</p>
     <div class="links" id="docs">
       <a class="btn main" id="doc-en" href="https://drive.google.com/drive/folders/1WAM-jhue99n6cXztelxbxbhSKYmVqKi6" target="_blank" rel="noopener">
@@ -217,7 +224,7 @@ html[lang="th"] .thnote{display:block}
     <p class="note" data-k="note">Open to freelance and part-time work. Score reports and other documents can be verified on request.</p>
   </section>
 
-  <section class="card about" id="about">
+  <section class="card" id="about" role="tabpanel" aria-labelledby="t-about" hidden>
     <p class="label" data-k="lAbout">About me</p>
     <div class="voice">
       <button class="vplay" id="vplay" type="button" aria-label="Play"><svg id="vic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
@@ -226,7 +233,10 @@ html[lang="th"] .thnote{display:block}
       <audio id="vaudio" preload="none"></audio>
     </div>
     <div class="intro" id="intro">Hi, I'm Min. I'm a generalist by accident: Korean-Thai interpreting and translation pay the bills most often, but I also help local shops in my quiet hometown and tinker with operations, design, communities and early product ideas. Still learning, always curious.</div>
-    <p class="label sub" id="factsTitle" hidden></p>
+  </section>
+
+  <section class="card" id="career" role="tabpanel" aria-labelledby="t-career" hidden>
+    <p class="label" id="factsTitle" hidden></p>
     <div class="facts" id="facts">
       <div><b data-k="f1">B2B focus</b><span data-k="f1t">Interpreter and event staff at trade shows, B2B matchmaking and export programs, plus factory and site visits with Korean companies in Thailand</span></div>
       <div><b data-k="f2">Since 2023</b><span data-k="f2t">Freelance interpreting with KOTRA, GBC Bangkok and Korean SMEs</span></div>
@@ -239,7 +249,7 @@ html[lang="th"] .thnote{display:block}
       <span>Beauty &amp; cosmetics</span><span>Aesthetic medicine</span><span>Medical devices &amp; biohealth</span><span>Digital healthcare</span><span>Food &amp; Thai FDA regulation</span><span>Smart farming</span><span>Smart city &amp; ICT</span><span>EdTech</span><span>Rail transport &amp; tires</span><span>Auto parts</span><span>Pet products</span><span>Machinery &amp; electronics</span><span>Precision metal manufacturing</span><span>Consumer goods</span><span>Logistics</span><span>Real estate &amp; construction</span><span>Golf tourism &amp; services</span>
     </div>
   </section>
-  <section class="card" id="jandi">
+  <section class="card" id="jandi" role="tabpanel" aria-labelledby="t-jandi" hidden>
     <p class="label" data-k="lJandi">JANDISEOWON</p>
     <div class="links">
       <a class="btn" href="mailto:contact@jandiseowon.com?subject=JANDISEOWON%20inquiry">
@@ -271,11 +281,10 @@ html[lang="th"] .thnote{display:block}
     <button class="shCp" type="button" id="shCp"><span data-k="copy"></span> · +66 95-295-3536</button>
   </div>
 </div>
-<button class="peek" id="peek" type="button"><span data-k="peek">A quick intro</span><span class="arr" aria-hidden="true">↓</span></button>
 <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
-var T={"en": {"role": "Korean-Thai B2B Interpreter & Translator\nFreelance · Short-term Part-Time · Project-Based", "bubble": "A bit of a generalist, or as we say in Thai, เป็ด (duck): a little bit of everything!", "c1": "TOPIK II Level 5", "c2": "6 KOTRA Programs", "c3": "Based in Chachoengsao, Thailand", "lDocs": "Documents", "dEn": "Full Résumé & Portfolio", "dEnS": "English · PDF", "dKo": "Korean Résumé", "dKoS": "국문 이력서 · PDF", "lContact": "Contact", "mWork": "Interpreting & General Work Inquiries", "mJandi": "Community & Collaboration · contact@jandiseowon.com", "fb": "Korean-Learning Facebook Page", "ig": "Korean-Learning Instagram", "lJandi": "JANDISEOWON", "note": "Available for freelance assignments, short-term part-time work, and project-based opportunities. TOPIK score reports and other supporting documents are available upon request.", "lAbout": "About Me", "intro": ["Hi, I'm Min (Phakamat Taengyaem / Kim Minyoung).", "My main work is Korean-Thai interpreting and translation. Since moving from Bangkok to Chachoengsao in January 2026, I've also been building my experience through hands-on personal projects. I've helped out at local shops, worked on operations, design, and community management, and started developing a project of my own that's now becoming a real product.", "When you hire me as an interpreter, I'll give the assignment my full attention and do my best to deliver. If you need help with anything beyond interpreting or translation, let's talk about the scope first. If it's something I can take responsibility for and help grow, I'd be happy to be involved, as long as we're on the same page about the terms and timeline."], "facts": [["B2B Events", "Business interpreting and on-site staff support at trade shows, business matching sessions, and export support programs."], ["Factory & Site Visits", "Traveled with Korean companies in Thailand to provide on-site interpretation during factory inspections and meetings with local business partners."], ["Projects Since 2023", "Worked on projects with KOTRA, GBC Bangkok, and various Korean SMEs."], ["JANDISEOWON Community", "I run a page that brings together Thai learners of Korean, Korean majors, Korean-Thai interpreters, and Thai people living in Korea. We share informative, easy-to-read articles and useful resources."], ["Work Style · Easy to Talk To, Quick to Adapt", "I adapt to different situations on-site while staying within the agreed scope of work. For scheduling and other details, feel free to get in touch so we can work things out ahead of time."]], "lSec": "B2B Industries", "foot": "Updated Dec 2026", "factsTitle": "Experience & Highlights", "groups": [["Beauty, Cosmetics & Healthcare", ["Beauty and cosmetics", "Aesthetic medicine", "Medical devices and biohealth", "Digital healthcare", "Food", "Thai FDA registration and regulations for cosmetics, medical devices, and food"]], ["Consumer Goods & Retail", ["Consumer goods", "Pet products"]], ["IT & Emerging Industries", ["Smart cities and ICT", "Smart farming", "EdTech"]], ["Manufacturing, Machinery & Automotive", ["Auto parts", "Rail and tires", "Machinery and electronics", "Steel and metal materials, including rebar and steel tubes"]], ["Construction, Logistics & Tourism", ["Real estate and construction", "Logistics", "Golf tours"]]], "tap": "", "copied": "Number copied", "scan": "Scan the QR code, or tap below on your phone", "copy": "Copy number", "openLine": "Open in LINE", "openKakao": "Open in KakaoTalk", "peek": "A quick intro", "listen": "Listen to My Introduction", "dur": "0:58", "name": "Phakamat Taengyaem", "fbS": "@jandiseowon.th", "namesAlt": "Min (Kim Minyoung / ผกามาศ แตงแย้ม)", "secIntro": "Industries and fields I've worked in through B2B interpreting assignments include:"}, "th": {"role": "ล่าม-นักแปล {KR} {TH} (B2B) และประสานงานธุรกิจ\nฟรีแลนซ์ · พาร์ตไทม์ (รายครั้ง / รายโปรเจกต์)", "bubble": "\"สายเป็ด\" ที่พร้อมปรับตัวและซัพพอร์ตงานได้หลากหลายหน้างาน", "c1": "TOPIK II ระดับ 5", "c2": "ร่วมงานในโครงการของ KOTRA 6 งาน", "c3": "ที่อยู่ปัจจุบัน: ฉะเชิงเทรา", "lDocs": "เอกสาร", "dEn": "เรซูเม่และพอร์ตโฟลิโอฉบับเต็ม", "dEnS": "ภาษาอังกฤษ · PDF", "dKo": "เรซูเม่ภาษาเกาหลี", "dKoS": "국문 이력서 · PDF", "lContact": "ช่องทางติดต่อ", "mWork": "ติดต่องานล่าม / จ้างงานทั่วไป", "mJandi": "คอมมูนิตี้ & ร่วมงาน · contact@jandiseowon.com", "fb": "เพจเรียนภาษาเกาหลี", "ig": "อินสตาแกรมเรียนภาษาเกาหลี", "lJandi": "ชันดีซอวอน", "note": "รับงานแบบฟรีแลนซ์ (รายครั้ง / พาร์ตไทม์ระยะสั้น) ค่ะ หากต้องการใบผลสอบ TOPIK หรือเอกสารรับรองอื่น ๆ เพิ่มเติม สามารถติดต่อแจ้งมินได้เลยนะคะ ยินดีจัดส่งให้ค่ะ", "lAbout": "เกี่ยวกับฉัน", "intro": ["สวัสดีค่ะ มิน (ผกามาศ แตงแย้ม / มินยอง คิม) นะคะ", "งานหลักที่มินทำประจำคือ ล่ามและแปลภาษาเกาหลี-ไทย ค่ะ และตั้งแต่ย้ายออกจากกรุงเทพฯ มาอยู่ที่ฉะเชิงเทราเมื่อเดือนมกราคม 2026 มินก็ได้ต่อยอดทักษะของตัวเองด้วยการลงมือทำโปรเจกต์ส่วนตัวหลายด้าน ทั้งออกไปช่วยงานร้านค้าแถวบ้าน บริหารจัดการ ออกแบบ ดูแลคอมมูนิตี้ ไปจนถึงการวางแผนและปั้นโปรเจกต์ของตัวเองให้เป็นรูปเป็นร่างและ ณ ปัจจุบันนี้อยู่ในขั้นตอนพัฒนาต่อยอดเป็นสินค้าจริงค่ะ", "หากจ้างเป็นล่าม มินพร้อมลุยและเต็มที่กับงานหน้างานที่ได้รับมอบหมายนะคะ ส่วนถ้าต้องการให้ช่วยดูแลงานด้านอื่น ๆ นอกเหนือจากงานล่าม-แปล สามารถทักมาพูดคุยรายละเอียดขอบเขตงานกันก่อนได้เลยค่ะ ซึ่งถ้าเป็นงานหรือโปรเจกต์ที่มินสามารถรับผิดชอบและต่อยอดร่วมกันได้ มินก็ยินดีและพร้อมร่วมเป็นส่วนหนึ่งด้วยตามเงื่อนไขและระยะเวลาที่ตกลงกันค่ะ"], "facts": [["ล่ามและสตาฟในงานอีเวนต์ B2B", "ปฏิบัติหน้าที่ล่ามเจรจาธุรกิจและสตาฟหน้างานในงานแสดงสินค้า งานจับคู่ธุรกิจ (Business Matching) และโครงการสนับสนุนการส่งออกต่าง ๆ"], ["ล่ามพาเยี่ยมชมโรงงานและหน้างาน", "เดินทางร่วมกับบริษัทเกาหลีในไทยเพื่อแปลหน้างาน ตรวจเยี่ยมโรงงาน และพบปะคู่ค้านอกสถานที่"], ["ประสบการณ์ร่วมโครงการ (ตั้งแต่ปี 2023)", "ร่วมงานในโปรเจกต์ของ KOTRA, GBC Bangkok และบริษัท SME เกาหลีหลายแห่ง"], ["คอมมูนิตี้ JANDISEOWON", "ผู้ดูแลเพจที่รวบรวมคนไทยที่เรียนภาษาเกาหลี นักศึกษาเอกภาษาเกาหลี ล่ามเกาหลี-ไทย และคนไทยในเกาหลี เน้นแบ่งปันบทความสาระน่ารู้แบบอ่านเพลิน"], ["สไตล์การทำงาน · คุยง่าย ปรับตัวไว", "พร้อมปรับจูนการทำงานตามสถานการณ์หน้างานภายใต้ขอบเขตที่ตกลงกันไว้ค่ะ ส่วนเรื่องคิวงานและรายละเอียดอื่น ๆ ทักมาคุยวางแผนล่วงหน้าด้วยกันได้เลยนะคะ"]], "lSec": "กลุ่มธุรกิจ B2B ที่เคยมีประสบการณ์ล่าม", "foot": "อัปเดต ธ.ค. 2026", "factsTitle": "ประสบการณ์และผลงานที่ผ่านมา", "groups": [["เครื่องสำอาง อาหาร การแพทย์และเฮลท์แคร์", ["ความงามและเครื่องสำอาง", "เวชศาสตร์ความงาม", "เครื่องมือแพทย์และไบโอเฮลท์", "ดิจิทัลเฮลท์แคร์", "อาหาร", "งานจดแจ้งและกฎระเบียบ อย. (เครื่องสำอาง · เครื่องมือแพทย์ · อาหาร)"]], ["สินค้าอุปโภคบริโภคและค้าปลีก", ["สินค้าอุปโภคบริโภคทั่วไป", "สินค้าสำหรับสัตว์เลี้ยง"]], ["ไอทีและอุตสาหกรรมแห่งอนาคต", ["สมาร์ทซิตี้และ ICT", "สมาร์ทฟาร์ม", "EdTech"]], ["การผลิต เครื่องจักร และยานยนต์", ["ชิ้นส่วนยานยนต์", "ระบบรางและยางล้อ", "เครื่องจักรและอิเล็กทรอนิกส์", "เหล็กเส้นและท่อโลหะ"]], ["ก่อสร้าง โลจิสติกส์ และการท่องเที่ยว", ["อสังหาริมทรัพย์และก่อสร้าง", "โลจิสติกส์", "ทัวร์กอล์ฟ"]]], "tap": "แตะเพื่อดู QR หรือเพิ่มเพื่อน", "copied": "คัดลอกเบอร์แล้ว", "scan": "สแกน QR หรือกดปุ่มด้านล่างจากมือถือ", "copy": "คัดลอกเบอร์", "openLine": "เปิดในแอป LINE", "openKakao": "เปิดในแอป KakaoTalk", "peek": "แนะนำประวัติคร่าวๆ", "listen": "ฟังเสียงแนะนำตัว", "dur": "0:42", "name": "Phakamat Taengyaem", "fbS": "@jandiseowon.th"}, "ko": {"role": "한-태 B2B 통·번역 및 비즈니스 실무 지원\n프리랜서 · 파트타임 및 건별 의뢰", "bubble": "태국어로 '뻿(เป็ด, 오리)'... 한 우물만 파기보다, 필요한 일은 이것저것 다 해내는 제너럴리스트입니다.", "c1": "TOPIK II 5급 보유", "c2": "KOTRA 주관 사업 6건 수행", "c3": "태국 차층사오 거주", "lDocs": "서류", "dEn": "영문 이력서·포트폴리오 통합본", "dEnS": "영어 · PDF", "dKo": "국문 이력서", "dKoS": "한국어 · PDF", "lContact": "연락처", "mWork": "통역·기타 업무 문의", "mJandi": "커뮤니티·협업 문의 · contact@jandiseowon.com", "fb": "한국어 학습 페이스북 페이지", "ig": "한국어 학습 인스타그램", "lJandi": "잔디서원", "note": "※ 프리랜서(건별 · 단기 파트타임) 형태로 협업 가능합니다. TOPIK 성적표 등 증빙 서류는 요청 시 별도로 전달해드립니다.", "lAbout": "소개", "intro": ["안녕하세요, 김민영입니다.", "주력으로 하는 일은 한-태 통·번역이며, 2026년 1월 방콕을 벗어나 차층사오로 거처를 옮긴 이후로는 다양한 개인 프로젝트를 직접 실행하며 역량을 넓혀 왔습니다. 동네 가게 일손을 돕는 것부터 운영 관리, 디자인, 커뮤니티 운영은 물론, 직접 기획한 프로젝트를 구체화해 현재는 실제 상품화 단계까지 발전시켜 나가고 있습니다.", "통역사로 불러주시면 맡겨주신 현장 업무에 책임감을 갖고 최선을 다하겠습니다. 통·번역 외에 다른 실무 협업이 필요하신 경우에도 사전에 구체적인 업무 범위를 먼저 상의해 주시면, 제가 기여할 수 있고 함께 시너지를 낼 수 있는 프로젝트라면 협의된 계약 조건과 기간에 맞춰 성실히 함께하겠습니다.", "감사합니다."], "factsTitle": "주요 경력 및 활동", "facts": [["B2B 행사 통역 및 현장 스태프", "전시회, 수출상담회, 정부 지원 사업 등 각종 B2B 행사 현장에서 바이어 미팅 통역 및 현장 스태프로 참여했습니다."], ["기업 공장·현장 방문 통역", "태국 현지 한국 기업의 공장 시찰, 거래처 방문 등 외부 현장 일정을 동행하며 비즈니스 통역을 수행했습니다."], {"note": "(2023년부터 KOTRA, GBC 방콕 및 다수의 한국 중소기업 프로젝트에 참여)"}, ["한-태 커뮤니티 '잔디서원' 운영", "한국어 학습자와 전공자, 현직 한-태 통역사, 재한 태국인들이 모이는 정보성 읽을거리 중심의 페이지를 운영하고 있습니다."], ["일하는 방식 · 원활한 소통과 조율", "현장의 변수나 업무 방향이 바뀔 때도 충분히 상의하여 조율된 범위 내에서 최대한 맞춰가겠습니다. 그 외 일정 및 세부 진행 방식 역시 사전에 원만히 협의하며 차질 없이 준비하도록 하겠습니다."]], "lSec": "통역 경험 분야 (B2B)", "foot": "2026년 12월 업데이트", "groups": [["화장품·식품·의료·헬스케어", ["뷰티·화장품", "에스테틱·미용의료", "의료기기·바이오헬스", "디지털 헬스케어", "식품", "태국 FDA 인허가·규제 (화장품·의료기기·식품)"]], ["소비재·유통", ["일반 소비재", "반려동물 용품"]], ["IT·미래산업", ["스마트시티·ICT", "스마트팜", "에듀테크"]], ["제조·기계·자동차", ["자동차 부품", "철도·타이어", "기계·전자", "철강·금속 자재 (철근·튜브)"]], ["건설·물류·관광", ["부동산·건설", "물류", "골프 투어"]]], "tap": "탭하면 QR·친구 추가", "copied": "번호가 복사되었습니다", "scan": "QR을 스캔하거나 휴대폰에서 아래 버튼을 눌러 주세요", "copy": "번호 복사", "openLine": "LINE 앱에서 열기", "openKakao": "카카오톡에서 열기", "peek": "간단한 소개 보기", "listen": "음성 소개 듣기", "dur": "0:25", "name": "Phakamat Taengyaem", "fbS": "@jandiseowon.th"}};
+var T={"en": {"role": "Korean-Thai B2B Interpreter & Translator\nFreelance · Short-term Part-Time · Project-Based", "bubble": "A bit of a generalist, or as we say in Thai, เป็ด (duck): a little bit of everything!", "c1": "TOPIK II Level 5", "c2": "6 KOTRA Programs", "c3": "Based in Chachoengsao, Thailand", "lDocs": "Documents", "dEn": "Full Résumé & Portfolio", "dEnS": "English · PDF", "dKo": "Korean Résumé", "dKoS": "국문 이력서 · PDF", "lContact": "Contact", "mWork": "Interpreting & General Work Inquiries", "mJandi": "Community & Collaboration · contact@jandiseowon.com", "fb": "Korean-Learning Facebook Page", "ig": "Korean-Learning Instagram", "lJandi": "JANDISEOWON", "t_contact": "Contact", "t_about": "About", "t_career": "Experience", "t_jandi": "Community", "note": "Available for freelance assignments, short-term part-time work, and project-based opportunities. TOPIK score reports and other supporting documents are available upon request.", "lAbout": "About Me", "intro": ["Hi, I'm Min (Phakamat Taengyaem / Kim Minyoung).", "My main work is Korean-Thai interpreting and translation. Since moving from Bangkok to Chachoengsao in January 2026, I've also been building my experience through hands-on personal projects. I've helped out at local shops, worked on operations, design, and community management, and started developing a project of my own that's now becoming a real product.", "When you hire me as an interpreter, I'll give the assignment my full attention and do my best to deliver. If you need help with anything beyond interpreting or translation, let's talk about the scope first. If it's something I can take responsibility for and help grow, I'd be happy to be involved, as long as we're on the same page about the terms and timeline."], "facts": [["B2B Events", "Business interpreting and on-site staff support at trade shows, business matching sessions, and export support programs."], ["Factory & Site Visits", "Traveled with Korean companies in Thailand to provide on-site interpretation during factory inspections and meetings with local business partners."], ["Projects Since 2023", "Worked on projects with KOTRA, GBC Bangkok, and various Korean SMEs."], ["JANDISEOWON Community", "I run a page that brings together Thai learners of Korean, Korean majors, Korean-Thai interpreters, and Thai people living in Korea. We share informative, easy-to-read articles and useful resources."], ["Work Style · Easy to Talk To, Quick to Adapt", "I adapt to different situations on-site while staying within the agreed scope of work. For scheduling and other details, feel free to get in touch so we can work things out ahead of time."]], "lSec": "B2B Industries", "foot": "Updated Dec 2026", "factsTitle": "Experience & Highlights", "groups": [["Beauty, Cosmetics & Healthcare", ["Beauty and cosmetics", "Aesthetic medicine", "Medical devices and biohealth", "Digital healthcare", "Food", "Thai FDA registration and regulations for cosmetics, medical devices, and food"]], ["Consumer Goods & Retail", ["Consumer goods", "Pet products"]], ["IT & Emerging Industries", ["Smart cities and ICT", "Smart farming", "EdTech"]], ["Manufacturing, Machinery & Automotive", ["Auto parts", "Rail and tires", "Machinery and electronics", "Steel and metal materials, including rebar and steel tubes"]], ["Construction, Logistics & Tourism", ["Real estate and construction", "Logistics", "Golf tours"]]], "tap": "", "copied": "Number copied", "scan": "Scan the QR code, or tap below on your phone", "copy": "Copy number", "openLine": "Open in LINE", "openKakao": "Open in KakaoTalk", "listen": "Listen to My Introduction", "dur": "0:58", "name": "Phakamat Taengyaem", "fbS": "@jandiseowon.th", "namesAlt": "Min (Kim Minyoung / ผกามาศ แตงแย้ม)", "secIntro": "Industries and fields I've worked in through B2B interpreting assignments include:"}, "th": {"role": "ล่าม-นักแปล {KR} {TH} (B2B) และประสานงานธุรกิจ\nฟรีแลนซ์ · พาร์ตไทม์ (รายครั้ง / รายโปรเจกต์)", "bubble": "\"สายเป็ด\" ที่พร้อมปรับตัวและซัพพอร์ตงานได้หลากหลายหน้างาน", "c1": "TOPIK II ระดับ 5", "c2": "ร่วมงานในโครงการของ KOTRA 6 งาน", "c3": "ที่อยู่ปัจจุบัน: ฉะเชิงเทรา", "lDocs": "เอกสาร", "dEn": "เรซูเม่และพอร์ตโฟลิโอฉบับเต็ม", "dEnS": "ภาษาอังกฤษ · PDF", "dKo": "เรซูเม่ภาษาเกาหลี", "dKoS": "국문 이력서 · PDF", "lContact": "ช่องทางติดต่อ", "mWork": "ติดต่องานล่าม / จ้างงานทั่วไป", "mJandi": "คอมมูนิตี้ & ร่วมงาน · contact@jandiseowon.com", "fb": "เพจเรียนภาษาเกาหลี", "ig": "อินสตาแกรมเรียนภาษาเกาหลี", "lJandi": "ชันดีซอวอน", "t_contact": "ติดต่อ", "t_about": "แนะนำตัว", "t_career": "ประสบการณ์", "t_jandi": "ชันดีซอวอน", "note": "รับงานแบบฟรีแลนซ์ (รายครั้ง / พาร์ตไทม์ระยะสั้น) ค่ะ หากต้องการใบผลสอบ TOPIK หรือเอกสารรับรองอื่น ๆ เพิ่มเติม สามารถติดต่อแจ้งมินได้เลยนะคะ ยินดีจัดส่งให้ค่ะ", "lAbout": "เกี่ยวกับฉัน", "intro": ["สวัสดีค่ะ มิน (ผกามาศ แตงแย้ม / มินยอง คิม) นะคะ", "งานหลักที่มินทำประจำคือ ล่ามและแปลภาษาเกาหลี-ไทย ค่ะ และตั้งแต่ย้ายออกจากกรุงเทพฯ มาอยู่ที่ฉะเชิงเทราเมื่อเดือนมกราคม 2026 มินก็ได้ต่อยอดทักษะของตัวเองด้วยการลงมือทำโปรเจกต์ส่วนตัวหลายด้าน ทั้งออกไปช่วยงานร้านค้าแถวบ้าน บริหารจัดการ ออกแบบ ดูแลคอมมูนิตี้ ไปจนถึงการวางแผนและปั้นโปรเจกต์ของตัวเองให้เป็นรูปเป็นร่างและ ณ ปัจจุบันนี้อยู่ในขั้นตอนพัฒนาต่อยอดเป็นสินค้าจริงค่ะ", "หากจ้างเป็นล่าม มินพร้อมลุยและเต็มที่กับงานหน้างานที่ได้รับมอบหมายนะคะ ส่วนถ้าต้องการให้ช่วยดูแลงานด้านอื่น ๆ นอกเหนือจากงานล่าม-แปล สามารถทักมาพูดคุยรายละเอียดขอบเขตงานกันก่อนได้เลยค่ะ ซึ่งถ้าเป็นงานหรือโปรเจกต์ที่มินสามารถรับผิดชอบและต่อยอดร่วมกันได้ มินก็ยินดีและพร้อมร่วมเป็นส่วนหนึ่งด้วยตามเงื่อนไขและระยะเวลาที่ตกลงกันค่ะ"], "facts": [["ล่ามและสตาฟในงานอีเวนต์ B2B", "ปฏิบัติหน้าที่ล่ามเจรจาธุรกิจและสตาฟหน้างานในงานแสดงสินค้า งานจับคู่ธุรกิจ (Business Matching) และโครงการสนับสนุนการส่งออกต่าง ๆ"], ["ล่ามพาเยี่ยมชมโรงงานและหน้างาน", "เดินทางร่วมกับบริษัทเกาหลีในไทยเพื่อแปลหน้างาน ตรวจเยี่ยมโรงงาน และพบปะคู่ค้านอกสถานที่"], ["ประสบการณ์ร่วมโครงการ (ตั้งแต่ปี 2023)", "ร่วมงานในโปรเจกต์ของ KOTRA, GBC Bangkok และบริษัท SME เกาหลีหลายแห่ง"], ["คอมมูนิตี้ JANDISEOWON", "ผู้ดูแลเพจที่รวบรวมคนไทยที่เรียนภาษาเกาหลี นักศึกษาเอกภาษาเกาหลี ล่ามเกาหลี-ไทย และคนไทยในเกาหลี เน้นแบ่งปันบทความสาระน่ารู้แบบอ่านเพลิน"], ["สไตล์การทำงาน · คุยง่าย ปรับตัวไว", "พร้อมปรับจูนการทำงานตามสถานการณ์หน้างานภายใต้ขอบเขตที่ตกลงกันไว้ค่ะ ส่วนเรื่องคิวงานและรายละเอียดอื่น ๆ ทักมาคุยวางแผนล่วงหน้าด้วยกันได้เลยนะคะ"]], "lSec": "กลุ่มธุรกิจ B2B ที่เคยมีประสบการณ์ล่าม", "foot": "อัปเดต ธ.ค. 2026", "factsTitle": "ประสบการณ์และผลงานที่ผ่านมา", "groups": [["เครื่องสำอาง อาหาร การแพทย์และเฮลท์แคร์", ["ความงามและเครื่องสำอาง", "เวชศาสตร์ความงาม", "เครื่องมือแพทย์และไบโอเฮลท์", "ดิจิทัลเฮลท์แคร์", "อาหาร", "งานจดแจ้งและกฎระเบียบ อย. (เครื่องสำอาง · เครื่องมือแพทย์ · อาหาร)"]], ["สินค้าอุปโภคบริโภคและค้าปลีก", ["สินค้าอุปโภคบริโภคทั่วไป", "สินค้าสำหรับสัตว์เลี้ยง"]], ["ไอทีและอุตสาหกรรมแห่งอนาคต", ["สมาร์ทซิตี้และ ICT", "สมาร์ทฟาร์ม", "EdTech"]], ["การผลิต เครื่องจักร และยานยนต์", ["ชิ้นส่วนยานยนต์", "ระบบรางและยางล้อ", "เครื่องจักรและอิเล็กทรอนิกส์", "เหล็กเส้นและท่อโลหะ"]], ["ก่อสร้าง โลจิสติกส์ และการท่องเที่ยว", ["อสังหาริมทรัพย์และก่อสร้าง", "โลจิสติกส์", "ทัวร์กอล์ฟ"]]], "tap": "แตะเพื่อดู QR หรือเพิ่มเพื่อน", "copied": "คัดลอกเบอร์แล้ว", "scan": "สแกน QR หรือกดปุ่มด้านล่างจากมือถือ", "copy": "คัดลอกเบอร์", "openLine": "เปิดในแอป LINE", "openKakao": "เปิดในแอป KakaoTalk", "listen": "ฟังเสียงแนะนำตัว", "dur": "0:42", "name": "Phakamat Taengyaem", "fbS": "@jandiseowon.th"}, "ko": {"role": "한-태 B2B 통·번역 및 비즈니스 실무 지원\n프리랜서 · 파트타임 및 건별 의뢰", "bubble": "태국어로 '뻿(เป็ด, 오리)'... 한 우물만 파기보다, 필요한 일은 이것저것 다 해내는 제너럴리스트입니다.", "c1": "TOPIK II 5급 보유", "c2": "KOTRA 주관 사업 6건 수행", "c3": "태국 차층사오 거주", "lDocs": "서류", "dEn": "영문 이력서·포트폴리오 통합본", "dEnS": "영어 · PDF", "dKo": "국문 이력서", "dKoS": "한국어 · PDF", "lContact": "연락처", "mWork": "통역·기타 업무 문의", "mJandi": "커뮤니티·협업 문의 · contact@jandiseowon.com", "fb": "한국어 학습 페이스북 페이지", "ig": "한국어 학습 인스타그램", "lJandi": "잔디서원", "t_contact": "연락처", "t_about": "소개", "t_career": "경력", "t_jandi": "잔디서원", "note": "※ 프리랜서(건별 · 단기 파트타임) 형태로 협업 가능합니다. TOPIK 성적표 등 증빙 서류는 요청 시 별도로 전달해드립니다.", "lAbout": "소개", "intro": ["안녕하세요, 김민영입니다.", "주력으로 하는 일은 한-태 통·번역이며, 2026년 1월 방콕을 벗어나 차층사오로 거처를 옮긴 이후로는 다양한 개인 프로젝트를 직접 실행하며 역량을 넓혀 왔습니다. 동네 가게 일손을 돕는 것부터 운영 관리, 디자인, 커뮤니티 운영은 물론, 직접 기획한 프로젝트를 구체화해 현재는 실제 상품화 단계까지 발전시켜 나가고 있습니다.", "통역사로 불러주시면 맡겨주신 현장 업무에 책임감을 갖고 최선을 다하겠습니다. 통·번역 외에 다른 실무 협업이 필요하신 경우에도 사전에 구체적인 업무 범위를 먼저 상의해 주시면, 제가 기여할 수 있고 함께 시너지를 낼 수 있는 프로젝트라면 협의된 계약 조건과 기간에 맞춰 성실히 함께하겠습니다.", "감사합니다."], "factsTitle": "주요 경력 및 활동", "facts": [["B2B 행사 통역 및 현장 스태프", "전시회, 수출상담회, 정부 지원 사업 등 각종 B2B 행사 현장에서 바이어 미팅 통역 및 현장 스태프로 참여했습니다."], ["기업 공장·현장 방문 통역", "태국 현지 한국 기업의 공장 시찰, 거래처 방문 등 외부 현장 일정을 동행하며 비즈니스 통역을 수행했습니다."], {"note": "(2023년부터 KOTRA, GBC 방콕 및 다수의 한국 중소기업 프로젝트에 참여)"}, ["한-태 커뮤니티 '잔디서원' 운영", "한국어 학습자와 전공자, 현직 한-태 통역사, 재한 태국인들이 모이는 정보성 읽을거리 중심의 페이지를 운영하고 있습니다."], ["일하는 방식 · 원활한 소통과 조율", "현장의 변수나 업무 방향이 바뀔 때도 충분히 상의하여 조율된 범위 내에서 최대한 맞춰가겠습니다. 그 외 일정 및 세부 진행 방식 역시 사전에 원만히 협의하며 차질 없이 준비하도록 하겠습니다."]], "lSec": "통역 경험 분야 (B2B)", "foot": "2026년 12월 업데이트", "groups": [["화장품·식품·의료·헬스케어", ["뷰티·화장품", "에스테틱·미용의료", "의료기기·바이오헬스", "디지털 헬스케어", "식품", "태국 FDA 인허가·규제 (화장품·의료기기·식품)"]], ["소비재·유통", ["일반 소비재", "반려동물 용품"]], ["IT·미래산업", ["스마트시티·ICT", "스마트팜", "에듀테크"]], ["제조·기계·자동차", ["자동차 부품", "철도·타이어", "기계·전자", "철강·금속 자재 (철근·튜브)"]], ["건설·물류·관광", ["부동산·건설", "물류", "골프 투어"]]], "tap": "탭하면 QR·친구 추가", "copied": "번호가 복사되었습니다", "scan": "QR을 스캔하거나 휴대폰에서 아래 버튼을 눌러 주세요", "copy": "번호 복사", "openLine": "LINE 앱에서 열기", "openKakao": "카카오톡에서 열기", "listen": "음성 소개 듣기", "dur": "0:25", "name": "Phakamat Taengyaem", "fbS": "@jandiseowon.th"}};
 function e(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function chips(a){return '<div class="tags">'+a.map(function(t){return'<span>'+e(t)+'</span>'}).join('')+'</div>'}
 var docs=document.getElementById('docs'),en=document.getElementById('doc-en'),ko=document.getElementById('doc-kr'),ft=document.getElementById('factsTitle');
@@ -285,11 +294,11 @@ function set(l){
   document.querySelectorAll('[data-k]').forEach(function(x){var v=d[x.dataset.k];if(v!=null)x.textContent=v;});
   var r=document.querySelector('[data-k=role]');r.innerHTML=e(d.role).split('\n').map(function(t,i){return i?'<span class="r2">'+t+'</span>':t}).join('').replace(/\{(KR|TH)\}/g,function(_,c){return '<img class="flag" src="img/'+c.toLowerCase()+'.svg" alt="'+(c==='KR'?'เกาหลี':'ไทย')+'">'});
   document.getElementById('intro').innerHTML=d.intro.map(function(p){return'<p>'+e(p)+'</p>'}).join('');
-  document.getElementById('facts').innerHTML=d.facts.map(function(f){return f.note?'<span class="fn">'+e(f.note)+'</span>':'<div><b>'+e(f[0])+'</b><span>'+e(f[1])+'</span></div>'}).join('');
+  document.getElementById('facts').innerHTML=d.facts.map(function(f){return f.note?'<span class="fn">'+e(f.note)+'</span>':'<details><summary>'+e(f[0])+'</summary><div class="in">'+e(f[1])+'</div></details>'}).join('');
   var si=document.getElementById('secIntro');if(d.secIntro){si.textContent=d.secIntro;si.hidden=false}else si.hidden=true;
   var nm=document.getElementById('names');if(!nm.dataset.orig)nm.dataset.orig=nm.innerHTML;nm.innerHTML=d.namesAlt?[d.namesAlt].map(function(x){return'<span>'+e(x)+'</span>'}).join(''):nm.dataset.orig;
   if(d.factsTitle){ft.textContent=d.factsTitle;ft.hidden=false}else ft.hidden=true;
-  document.getElementById('tags').innerHTML=d.groups?'<div class="groups">'+d.groups.map(function(g){return'<div><b>'+e(g[0])+'</b>'+chips(g[1])+'</div>'}).join('')+'</div>':chips(d.tags);
+  document.getElementById('tags').innerHTML=d.groups?'<div class="groups">'+d.groups.map(function(g){return'<details><summary>'+e(g[0])+'</summary><div class="in">'+chips(g[1])+'</div></details>'}).join('')+'</div>':chips(d.tags);
   var k=(l==='ko');en.classList.toggle('main',!k);ko.classList.toggle('main',k);
   if(k)docs.insertBefore(ko,en);else docs.insertBefore(en,ko);
   document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
@@ -312,9 +321,19 @@ document.getElementById('shCp').addEventListener('click',function(){
   function show(){t.textContent=T[cur].copied+' · +66 95-295-3536';t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
   try{navigator.clipboard.writeText(n).then(show,function(){prompt('',n)})}catch(x){prompt('',n)}
 });
-var pk=document.getElementById('peek'),ab=document.getElementById('about');
-pk.addEventListener('click',function(){ab.scrollIntoView({behavior:'smooth',block:'start'})});
-try{new IntersectionObserver(function(en){pk.classList.toggle('off',en[0].isIntersecting||en[0].boundingClientRect.top<0)},{threshold:0.05}).observe(ab)}catch(x){}
+var tb=[].slice.call(document.querySelectorAll('.tabs button')),bar=document.querySelector('.tabs');
+function tab(n,jump){
+  if(!tb.some(function(b){return b.dataset.tab===n}))n='contact';
+  tb.forEach(function(b){var on=b.dataset.tab===n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.dataset.tab).hidden=!on});
+  if(jump){try{history.replaceState(null,'',location.pathname+location.search+'#'+n)}catch(x){}
+    var y=document.querySelector('main').getBoundingClientRect().top+window.pageYOffset-8;if(window.pageYOffset>y)window.scrollTo(0,y)}
+}
+tb.forEach(function(b,i){
+  b.addEventListener('click',function(){tab(b.dataset.tab,true)});
+  b.addEventListener('keydown',function(ev){var d=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(d){var t=tb[(i+d+tb.length)%tb.length];tab(t.dataset.tab,true);t.focus()}});
+});
+window.addEventListener('hashchange',function(){tab(location.hash.slice(1))});
+tab(location.hash.slice(1));
 var au=document.getElementById('vaudio'),vp=document.getElementById('vplay'),vic=document.getElementById('vic'),vf=document.getElementById('vfill'),vt=document.getElementById('vtime');
 var PLAY='<path d="M8 5.5v13l11-6.5z"/>',PAUSE='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
 function fmt(x){x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
